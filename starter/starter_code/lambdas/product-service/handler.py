@@ -7,6 +7,7 @@ It retrieves product data from DynamoDB.
 
 import json
 import os
+import time
 import boto3
 from decimal import Decimal
 
@@ -65,11 +66,13 @@ def get_all_products():
     print("Fetching all products from DynamoDB...")
 
     # Full table scan - this is slow and will timeout
+    time.sleep(2)  # Simulated processing delay
     response = table.scan()
     products = response.get('Items', [])
 
     # Handle pagination if there are more items
     while 'LastEvaluatedKey' in response:
+        time.sleep(1)  # Simulated processing delay
         response = table.scan(ExclusiveStartKey=response['LastEvaluatedKey'])
         products.extend(response.get('Items', []))
 
