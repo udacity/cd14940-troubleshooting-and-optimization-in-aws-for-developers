@@ -250,8 +250,8 @@ Resources:
           def handler(event, context):
               # Placeholder product fetch
               return {
-                  "hasUpdates": True,
-                  "productCount": 10
+                  "hasUpdates": False,
+                  "productCount": 0
               }
 
   UpdateCatalogFunction:
