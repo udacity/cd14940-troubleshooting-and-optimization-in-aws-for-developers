@@ -43,8 +43,7 @@ This project is graded on a **pass/fail** basis.
 | **Logs Insights queries** | At least 2 Logs Insights queries showing error identification. Must include actual queries and explanation of findings. | Queries should use appropriate functions (filter, parse, stats). Simple `fields *` queries do not demonstrate skill. |
 | **Lambda debugging** | Documentation of Lambda issue identification using CloudWatch Logs, including error type and stack trace analysis. | Student should demonstrate ability to find specific invocations and correlate with request context. |
 | **X-Ray trace analysis** | X-Ray trace screenshot showing analysis of at least one issue, identifying slow or failing operations. | Trace should show timing breakdown. Student should identify which specific operations are problematic. |
-| **Step Functions debugging** | Documentation of Step Functions workflow issue identification using execution history and CloudWatch Logs. | Student should demonstrate ability to identify failed states and understand workflow execution flow. |
-| **Issue documentation** | Documentation of at least 3 distinct issues with: symptoms, root cause, fix applied, and verification evidence. | Each issue should be clearly different. Fixes must address actual root cause. |
+| **Issue documentation** | Documentation of at least 2 distinct issues with: symptoms, root cause, fix applied, and verification evidence. | Each issue should be clearly different. Fixes must address actual root cause. |
 | **Fix verification** | Evidence (logs, metrics, or traces) showing that fixes resolved the identified issues. | Before/after comparison should show measurable improvement. |
 
 ### Stretch Goals (Optional)
@@ -53,7 +52,6 @@ This project is graded on a **pass/fail** basis.
 |----------|------------------------|--------------|
 | **SNS/SQS message flow** | Analysis including DLQ inspection and message format validation. | Should demonstrate understanding of async patterns and failure modes. |
 | **EventBridge debugging** | Documentation of rule issue with event pattern analysis and correction. | Show before/after event pattern. Rule correction should be specific and verifiable. |
-| **Step Functions advanced** | Detailed execution history analysis showing state machine debugging across multiple states. | Should show ability to navigate execution history and identify specific failure points. |
 | **Log-trace correlation** | Documentation showing correlation of logs with X-Ray traces using correlation ID or request ID. | Must demonstrate actual correlation technique, not just viewing both separately. |
 
 ---

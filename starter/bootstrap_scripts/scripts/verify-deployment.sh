@@ -46,7 +46,7 @@ check_result() {
 echo ""
 echo -e "${YELLOW}Checking CloudFormation Stacks...${NC}"
 
-STACKS=("network" "data" "messaging" "frontend" "stepfunctions")
+STACKS=("network" "data" "messaging" "frontend")
 for stack in "${STACKS[@]}"; do
     STACK_STATUS=$(aws cloudformation describe-stacks \
         --stack-name "${STACK_PREFIX}-${stack}" \
@@ -154,31 +154,7 @@ else
     check_result "CloudFront" "FAIL" "URL not found"
 fi
 
-# 7. Check Step Functions
-echo ""
-echo -e "${YELLOW}Checking Step Functions...${NC}"
-
-STATE_MACHINE_ARN=$(aws cloudformation describe-stacks \
-    --stack-name "${STACK_PREFIX}-stepfunctions" \
-    --query 'Stacks[0].Outputs[?OutputKey==`StateMachineArn`].OutputValue' \
-    --output text --region "${AWS_REGION}" 2>/dev/null || echo "")
-
-if [ -n "$STATE_MACHINE_ARN" ] && [ "$STATE_MACHINE_ARN" != "None" ]; then
-    SM_STATUS=$(aws stepfunctions describe-state-machine \
-        --state-machine-arn "$STATE_MACHINE_ARN" \
-        --query 'status' \
-        --output text --region "${AWS_REGION}" 2>/dev/null || echo "NOT_FOUND")
-
-    if [ "$SM_STATUS" == "ACTIVE" ]; then
-        check_result "Step Functions" "PASS" "Active"
-    else
-        check_result "Step Functions" "WARN" "${SM_STATUS}"
-    fi
-else
-    check_result "Step Functions" "FAIL" "Not found"
-fi
-
-# 8. Check SNS Topics
+# 7. Check SNS Topics
 echo ""
 echo -e "${YELLOW}Checking SNS Topics...${NC}"
 

@@ -78,8 +78,7 @@ Where:
 | `Project_Pt_2_Screenshot_1_Logs_Insights_Query.png` | Logs Insights console with query using `filter`, `parse`, or `stats` |
 | `Project_Pt_2_Screenshot_2_Lambda_Error_Debug.png` | CloudWatch Logs entry with stack trace visible |
 | `Project_Pt_2_Screenshot_3_XRay_Trace_Analysis.png` | X-Ray trace with segment durations visible |
-| `Project_Pt_2_Screenshot_4_StepFunctions_Debug.png` | Step Functions execution with failed state and error |
-| `Project_Pt_2_Screenshot_5_Issue_Documentation.png` | Evidence for 3+ distinct issues |
+| `Project_Pt_2_Screenshot_5_Issue_Documentation.png` | Evidence for 2+ distinct issues |
 | `Project_Pt_2_Screenshot_6_Before_Fix.png` | Metrics/logs BEFORE fix with timestamp |
 | `Project_Pt_2_Screenshot_7_After_Fix.png` | Metrics/logs AFTER fix with improvement |
 
@@ -90,7 +89,6 @@ Where:
 | `Project_Pt_2_Screenshot_8_EventBridge_Before.png` | EventBridge rule BEFORE fix |
 | `Project_Pt_2_Screenshot_9_EventBridge_After.png` | EventBridge rule AFTER fix |
 | `Project_Pt_2_Screenshot_10_DLQ_Inspection.png` | SQS DLQ message inspection |
-| `Project_Pt_2_Screenshot_11_StepFunctions_Advanced.png` | Multi-state Step Functions analysis |
 | `Project_Pt_2_Screenshot_12_Log_Entry.png` | Log entry with request ID |
 | `Project_Pt_2_Screenshot_13_XRay_Trace.png` | X-Ray trace for correlation |
 
@@ -155,7 +153,6 @@ Analysis files provide written documentation of your findings, decisions, and ju
 |---------------|---------|
 | `Project_Pt_2_Analysis_1_Lambda_Error_Root_Cause.md` | Explain error type, affected code path, root cause |
 | `Project_Pt_2_Analysis_2_XRay_Bottleneck_Identification.md` | Identify slow segment with latency and explanation |
-| `Project_Pt_2_Analysis_3_StepFunctions_Failure.md` | Explain Step Functions failure cause |
 | `Project_Pt_2_Analysis_4_Issue_Documentation.md` | Document 3+ issues (symptoms, root cause, fix, verification) |
 | `Project_Pt_2_Analysis_5_Fix_Verification.md` | Quantify improvement metrics |
 | `Project_Pt_3_Analysis_1_Performance_Recommendations.md` | Data-driven performance recommendations |
@@ -169,7 +166,6 @@ Analysis files provide written documentation of your findings, decisions, and ju
 |---------------|---------|
 | `Project_Pt_2_Analysis_6_EventBridge_Fix.md` | Before/after event pattern explanation |
 | `Project_Pt_2_Analysis_7_DLQ_Failure_Mode.md` | Explain DLQ message failure mode |
-| `Project_Pt_2_Analysis_8_StepFunctions_Flow.md` | Multi-state execution flow analysis |
 | `Project_Pt_2_Analysis_9_Log_Trace_Correlation.md` | Prove correlation technique |
 | `Project_Pt_3_Analysis_4_DynamoDB_Patterns.md` | Identify inefficient access patterns |
 | `Project_Pt_4_Analysis_2_Composite_Alarm_Design.md` | Explain tiered alerting approach |

@@ -214,14 +214,9 @@ chmod +x "${SCRIPT_DIR}/scripts/deploy-lambdas.sh"
 "${SCRIPT_DIR}/scripts/deploy-lambdas.sh"
 stop_timer "Lambda Functions"
 
-# Step 5: Deploy Step Functions and Frontend
+# Step 5: Deploy Frontend
 echo ""
-echo -e "${GREEN}Step 5/5: Deploying Step Functions and Frontend${NC}"
-start_timer "Step Functions"
-NOTIFICATIONS_TOPIC_ARN=$(aws cloudformation describe-stacks --stack-name "${STACK_PREFIX}-messaging" --query 'Stacks[0].Outputs[?OutputKey==`NotificationsTopicArn`].OutputValue' --output text --region "$AWS_REGION")
-deploy_stack "${STACK_PREFIX}-stepfunctions" "stepfunctions.yaml" "--parameters ParameterKey=NotificationsTopicArn,ParameterValue=${NOTIFICATIONS_TOPIC_ARN}"
-stop_timer "Step Functions"
-
+echo -e "${GREEN}Step 5/5: Deploying Frontend${NC}"
 start_timer "Frontend Stack"
 deploy_stack "${STACK_PREFIX}-frontend" "frontend.yaml"
 stop_timer "Frontend Stack"

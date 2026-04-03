@@ -60,8 +60,7 @@ echo -e "${YELLOW}Step 2/5: Deleting Frontend Stack${NC}"
 delete_stack "${STACK_PREFIX}-frontend"
 
 echo ""
-echo -e "${YELLOW}Step 3/5: Deleting Step Functions and Lambda Stacks${NC}"
-delete_stack "${STACK_PREFIX}-stepfunctions"
+echo -e "${YELLOW}Step 3/5: Deleting Lambda Stack${NC}"
 delete_stack "${STACK_PREFIX}-lambda"
 
 echo ""
@@ -81,7 +80,6 @@ aws lambda delete-function --function-name shopfast-product-service-dev --region
 # Delete orphaned CloudWatch Log Groups
 echo "Deleting orphaned CloudWatch Log Groups..."
 aws logs delete-log-group --log-group-name /aws/lambda/shopfast-product-service-dev --region "$AWS_REGION" 2>/dev/null || echo "No orphaned Lambda log group"
-aws logs delete-log-group --log-group-name /aws/stepfunctions/shopfast-order-workflow-dev --region "$AWS_REGION" 2>/dev/null || echo "No orphaned Step Functions log group"
 
 # Delete orphaned DynamoDB tables
 echo "Deleting orphaned DynamoDB tables..."

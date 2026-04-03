@@ -58,15 +58,6 @@ As a **Senior DevOps Consultant**, the CTO has brought you in to save their plat
                         │
                         ▼
            ┌─────────────────────────┐
-           │  Step Functions         │
-           │  (Product Workflow)     │
-           │  ├─ validate-catalog    │
-           │  ├─ fetch-products      │
-           │  └─ update-catalog      │
-           └────────────┬────────────┘
-                        │
-                        ▼
-           ┌─────────────────────────┐
            │  SQS Queue              │
            │  (+ Dead Letter Queue)  │
            └─────────────────────────┘
@@ -79,14 +70,12 @@ As a **Senior DevOps Consultant**, the CTO has brought you in to save their plat
 | Frontend | CloudFront + S3 | React 18 | - |
 | Product Service | Lambda (Function URL) | Python 3.11 | DynamoDB |
 | Notification Handler | Lambda | Python 3.11 | - |
-| Product Workflow | Step Functions | Lambda (inline) | - |
 
 ### Integration Layer
 
 - **EventBridge**: Product events bus (`shopfast-events`)
 - **SNS Topics**: Product events, customer notifications
 - **SQS Queues**: Product processing queue, dead letter queue
-- **Step Functions**: Product catalog refresh workflow
 
 ---
 
@@ -284,7 +273,6 @@ cd bootstrap_scripts
 - **Caching**: ElastiCache Redis
 - **Networking**: CloudFront, VPC
 - **Messaging**: SNS, SQS, EventBridge
-- **Orchestration**: Step Functions
 - **Observability**: CloudWatch, X-Ray
 
 ### Technologies

@@ -8,7 +8,7 @@ It's 2 AM and your phone is buzzing with alerts. ShopFast, a rapidly growing e-c
 
 **ShopFast** has grown from a small online retailer to processing over 50,000 orders daily. Their engineering team worked around the clock to scale their AWS infrastructure for the holiday rush, but the hastily assembled system is now falling apart. Customers are reporting slow page loads, failed API calls, and missing notifications. The CEO is demanding answers.
 
-As a **Senior DevOps Consultant**, the CTO has brought you in to save their platform. You'll find a serverless application built with Lambda, API Gateway, DynamoDB, and Step Functions. The previous team left minimal documentation, inconsistent logging, and no centralized monitoring.
+As a **Senior DevOps Consultant**, the CTO has brought you in to save their platform. You'll find a serverless application built with Lambda, API Gateway, and DynamoDB. The previous team left minimal documentation, inconsistent logging, and no centralized monitoring.
 
 Your mission? Bring order to chaos. Implement proper observability, identify and fix the issues plaguing the platform, optimize performance, and build production-grade monitoring before the next traffic surge.
 
@@ -51,7 +51,6 @@ ShopFast's e-commerce platform is built entirely on serverless AWS services:
 **Application Layer**
 - **Product Service**: Lambda functions (Python) serving the product catalog
 - **Notification Service**: Lambda function processing SNS/SQS notifications
-- **Workflow Service**: Step Functions orchestrating product catalog refresh operations
 
 **Data Layer**
 - DynamoDB for product catalog (high-read workload)
@@ -367,7 +366,7 @@ Expand the dashboard to include:
 With observability in place, you can now see what's happening across the platform. Users are reporting:
 - Product pages that sometimes take 10+ seconds to load
 - API requests that timeout with 504 errors
-- Step Functions workflows that hang indefinitely
+
 - Events that don't trigger expected actions
 
 Your job is to find and fix these issues using the observability tools you implemented.
@@ -442,32 +441,7 @@ fields @timestamp, level, message
 
 ---
 
-**3. Troubleshoot Step Functions Workflow**
-
-**Problem:** The product catalog refresh workflow (`shopfast-product-workflow-dev`) is hanging indefinitely. Workflows start but never complete.
-
-**Task:** Review the Step Functions execution history to:
-- Identify a stuck or failed execution
-- Diagnose the root cause (misconfiguration, timeout, etc.)
-- Document the issue and resolution
-
-**Where to look:**
-- AWS Console > Step Functions > State machines > `shopfast-product-workflow-dev`
-- Check Execution history for Running or Failed executions
-- Click on a stuck execution to see which state it's waiting on
-
-**Hints:**
-- Look at the Wait state configuration
-- Check if there's a timestamp that's set far in the future (e.g., year 2099)
-- The execution graph shows exactly which state is currently active
-
-**Submitting Your Answer:**
-- **Screenshot**: Take a screenshot of the Step Functions execution history showing a stuck or failed execution, with the execution graph and error details visible. Save it as `screenshots/Project_Pt_2_Screenshot_4_StepFunctions_Debug.png`
-- **Analysis**: Write an analysis documenting the root cause of the Step Functions failure (e.g., Wait state misconfiguration) and your resolution. Save it as `solution_analyses/Project_Pt_2_Analysis_3_StepFunctions_Failure.md`
-
----
-
-**4. Document and Verify Fixes**
+**3. Document and Verify Fixes**
 
 **Problem:** You need to prove that fixes actually worked and create a knowledge base for future issues.
 
@@ -478,12 +452,11 @@ fields @timestamp, level, message
 4. **Fix** - What you changed (include file paths and code changes)
 5. **Verification** - Evidence the fix worked (before/after metrics)
 
-Document and fix at least **3 distinct issues** across the platform.
+Document and fix at least **2 distinct issues** across the platform.
 
 **Expected Issues to Find:**
 1. Lambda timeout issue (3s timeout vs 4-5s scan operation)
-2. Step Functions stuck execution (Wait state misconfiguration)
-3. One additional issue from: DynamoDB throttling, EventBridge pattern mismatch, or SQS DLQ messages
+2. One additional issue from: DynamoDB throttling, EventBridge pattern mismatch, or SQS DLQ messages
 
 **Submitting Your Answer:**
 - **Screenshot**: Take a screenshot showing evidence of symptoms observed (error messages, failed requests, etc.). Save it as `screenshots/Project_Pt_2_Screenshot_5_Issue_Documentation.png`
@@ -499,14 +472,14 @@ Document and fix at least **3 distinct issues** across the platform.
 - `screenshots/Project_Pt_2_Screenshot_1_Logs_Insights_Query.png`: Logs Insights console showing query with `filter`, `parse`, or `stats` - results must show aggregated/filtered data
 - `screenshots/Project_Pt_2_Screenshot_2_Lambda_Error_Debug.png`: CloudWatch Logs entry showing request ID, timestamp, full stack trace, and error type
 - `screenshots/Project_Pt_2_Screenshot_3_XRay_Trace_Analysis.png`: X-Ray trace detail view with timeline expanded, showing segment durations
-- `screenshots/Project_Pt_2_Screenshot_4_StepFunctions_Debug.png`: Step Functions execution history showing failed state and error tab
+
 - `screenshots/Project_Pt_2_Screenshot_5_Issue_Documentation.png`: Screenshot evidence of symptoms observed
 - `screenshots/Project_Pt_2_Screenshot_6_Before_Fix.png`: Metric/log BEFORE fix with timestamp visible
 - `screenshots/Project_Pt_2_Screenshot_7_After_Fix.png`: SAME metric/log AFTER fix with later timestamp
 - **Analysis Files:**
   - `solution_analyses/Project_Pt_2_Analysis_1_Lambda_Error_Root_Cause.md`
   - `solution_analyses/Project_Pt_2_Analysis_2_XRay_Bottleneck_Identification.md`
-  - `solution_analyses/Project_Pt_2_Analysis_3_StepFunctions_Failure.md`
+
   - `solution_analyses/Project_Pt_2_Analysis_4_Issue_Documentation.md` (3+ issues documented)
   - `solution_analyses/Project_Pt_2_Analysis_5_Fix_Verification.md`
 
@@ -519,7 +492,7 @@ Document and fix at least **3 distinct issues** across the platform.
 Investigate the messaging and orchestration layer:
 - Investigate SNS/SQS message flow problems and DLQ contents
 - Check EventBridge rule configurations for pattern mismatches
-- Review Step Functions execution history for all failed states
+
 
 **6. Correlate Logs and Traces**
 
@@ -537,13 +510,13 @@ Investigate Lambda-specific issues:
 - `screenshots/Project_Pt_2_Screenshot_8_EventBridge_Before.png`: Take a screenshot of the EventBridge rule configuration BEFORE your fix
 - `screenshots/Project_Pt_2_Screenshot_9_EventBridge_After.png`: Take a screenshot of the EventBridge rule configuration AFTER your fix
 - `screenshots/Project_Pt_2_Screenshot_10_DLQ_Inspection.png`: Take a screenshot of the SQS console with a DLQ message body expanded
-- `screenshots/Project_Pt_2_Screenshot_11_StepFunctions_Advanced.png`: Take a screenshot of a Step Functions execution showing multiple states
+
 - `screenshots/Project_Pt_2_Screenshot_12_Log_Entry.png`: Take a screenshot of a CloudWatch log entry with a request/correlation ID visible
 - `screenshots/Project_Pt_2_Screenshot_13_XRay_Trace.png`: Take a screenshot of the corresponding X-Ray trace with the same request/correlation ID
 - **Analysis Files:**
   - `solution_analyses/Project_Pt_2_Analysis_6_EventBridge_Fix.md`: Document the EventBridge pattern mismatch and your fix
   - `solution_analyses/Project_Pt_2_Analysis_7_DLQ_Failure_Mode.md`: Analyze the failure mode that caused messages to end up in the DLQ
-  - `solution_analyses/Project_Pt_2_Analysis_8_StepFunctions_Flow.md`: Document the Step Functions workflow execution flow
+
   - `solution_analyses/Project_Pt_2_Analysis_9_Log_Trace_Correlation.md`: Explain how you correlated logs and traces to identify the issue
 
 ---
@@ -971,7 +944,7 @@ Analyze and document:
 
 **Part 2: Debugging**
 - Always check the Dead Letter Queue (DLQ) for failed messages
-- Step Functions execution history shows exactly where workflows fail
+
 - X-Ray annotations make traces searchable by business identifiers
 - Look for DynamoDB throttling (ProvisionedThroughputExceededException)
 
@@ -1010,7 +983,7 @@ Before submitting your project, verify you have completed the required items. Al
 - `Project_Pt_2_Screenshot_1_Logs_Insights_Query.png`
 - `Project_Pt_2_Screenshot_2_Lambda_Error_Debug.png`
 - `Project_Pt_2_Screenshot_3_XRay_Trace_Analysis.png`
-- `Project_Pt_2_Screenshot_4_StepFunctions_Debug.png`
+
 - `Project_Pt_2_Screenshot_5_Issue_Documentation.png`
 - `Project_Pt_2_Screenshot_6_Before_Fix.png`
 - `Project_Pt_2_Screenshot_7_After_Fix.png`
@@ -1018,7 +991,7 @@ Before submitting your project, verify you have completed the required items. Al
 **Analysis Files (in `solution_analyses/` folder):**
 - `Project_Pt_2_Analysis_1_Lambda_Error_Root_Cause.md`
 - `Project_Pt_2_Analysis_2_XRay_Bottleneck_Identification.md`
-- `Project_Pt_2_Analysis_3_StepFunctions_Failure.md`
+
 - `Project_Pt_2_Analysis_4_Issue_Documentation.md`
 - `Project_Pt_2_Analysis_5_Fix_Verification.md`
 
@@ -1070,12 +1043,12 @@ Before submitting your project, verify you have completed the required items. Al
 - `Project_Pt_2_Screenshot_8_EventBridge_Before.png`
 - `Project_Pt_2_Screenshot_9_EventBridge_After.png`
 - `Project_Pt_2_Screenshot_10_DLQ_Inspection.png`
-- `Project_Pt_2_Screenshot_11_StepFunctions_Advanced.png`
+
 - `Project_Pt_2_Screenshot_12_Log_Entry.png`
 - `Project_Pt_2_Screenshot_13_XRay_Trace.png`
 - `Project_Pt_2_Analysis_6_EventBridge_Fix.md`
 - `Project_Pt_2_Analysis_7_DLQ_Failure_Mode.md`
-- `Project_Pt_2_Analysis_8_StepFunctions_Flow.md`
+
 - `Project_Pt_2_Analysis_9_Log_Trace_Correlation.md`
 
 #### Part 3: Optimization (Screenshots in `screenshots/` folder, analysis in `solution_analyses/` folder)

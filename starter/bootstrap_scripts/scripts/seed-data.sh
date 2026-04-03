@@ -96,23 +96,6 @@ echo "Orders seeded: 3 items"
 echo ""
 echo -e "${GREEN}Sample data seeding complete${NC}"
 
-# Start Step Functions execution (creates a stuck workflow for troubleshooting)
-echo ""
-echo -e "${YELLOW}Starting Step Functions workflow...${NC}"
-STATE_MACHINE_ARN=$(aws stepfunctions list-state-machines \
-    --query "stateMachines[?name=='${STACK_PREFIX}-product-workflow-${ENVIRONMENT}'].stateMachineArn" \
-    --output text --region "${AWS_REGION}" 2>/dev/null)
-
-if [ -n "$STATE_MACHINE_ARN" ] && [ "$STATE_MACHINE_ARN" != "None" ]; then
-    aws stepfunctions start-execution \
-        --state-machine-arn "$STATE_MACHINE_ARN" \
-        --input '{"source": "bootstrap", "requestId": "bootstrap-001"}' \
-        --region "${AWS_REGION}" > /dev/null 2>&1
-    echo "Step Functions workflow started (will hang on WaitForUpdates state)"
-else
-    echo "Step Functions state machine not found, skipping execution start"
-fi
-
 echo ""
 echo "Summary:"
 echo "  - Products: 10 items in ${PRODUCTS_TABLE}"

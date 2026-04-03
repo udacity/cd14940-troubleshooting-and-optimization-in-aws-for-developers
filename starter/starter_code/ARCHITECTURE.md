@@ -41,12 +41,13 @@ ShopFast is a cloud-native e-commerce platform built on AWS using a fully server
                   └────────────┬────────────┘
                                │
           ┌────────────────────┼────────────────────┐
-          ▼                    ▼                    ▼
-┌─────────────────┐  ┌─────────────────┐  ┌─────────────────────┐
-│  Step Functions │  │  SNS Topic      │  │  Lambda             │
-│  (Order         │  │  (Notifications)│  │  notification-      │
-│   Workflow)     │  │                 │  │  handler            │
-└─────────────────┘  └─────────────────┘  └─────────────────────┘
+          ┌──────────────────────┼────────────────────┐
+          ▼                      ▼                    ▼
+┌─────────────────┐  ┌─────────────────────┐
+│  SNS Topic      │  │  Lambda             │
+│  (Notifications)│  │  notification-      │
+│                 │  │  handler            │
+└─────────────────┘  └─────────────────────┘
                                │
                                ▼
                      ┌─────────────────┐
@@ -147,13 +148,8 @@ ShopFast is a cloud-native e-commerce platform built on AWS using a fully server
    - Stores order in DynamoDB
    - Publishes event to EventBridge
 4. **EventBridge** routes event to:
-   - Step Functions (order workflow)
    - SNS Topic (notifications)
-5. **Step Functions** orchestrates:
-   - Payment processing
-   - Shipping arrangement
-   - Status updates
-6. **Notification Handler Lambda**:
+5. **Notification Handler Lambda**:
    - Receives SNS message
    - Sends customer notifications
 

@@ -80,8 +80,7 @@ bootstrap_scripts/
 │   ├── network.yaml            # VPC, subnets, security groups
 │   ├── data.yaml               # DynamoDB, ElastiCache
 │   ├── messaging.yaml          # SNS, SQS, EventBridge
-│   ├── frontend.yaml           # S3 and CloudFront
-│   └── stepfunctions.yaml      # Step Functions workflow
+│   └── frontend.yaml           # S3 and CloudFront
 └── scripts/                    # Helper scripts
     ├── setup-environment.sh    # Install dependencies
     ├── deploy-lambdas.sh       # Deploy Lambda functions via SAM
